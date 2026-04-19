@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Chonburi&family=Mitr:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Mitr', sans-serif;
+  --font-display: 'Chonburi', cursive;
+  --color-mood-cream: #fffaf4;
+  --color-mood-pink: #ff9ec4;
+  --color-mood-peach: #ffb892;
+  --color-mood-mint: #9de0b2;
+  --color-mood-sky: #9fd7ff;
+  --color-mood-lavender: #d8c7f2;
+  --color-mood-grass: #74c165;
+  --color-mood-text: #2f5845;
+}
+
+:root {
+  color: #254b3d;
+  background:
+    radial-gradient(circle at top left, rgba(255, 216, 229, 0.9), transparent 28%),
+    radial-gradient(circle at top right, rgba(207, 239, 255, 0.9), transparent 24%),
+    radial-gradient(circle at bottom center, rgba(223, 246, 199, 0.95), transparent 26%),
+    linear-gradient(160deg, #fffaf1 0%, #fdfdfb 50%, #f7fff7 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+@layer base {
+  ::selection {
+    background: rgba(255, 158, 196, 0.3);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-[30px] border border-white/80 bg-white/72 shadow-[0_24px_70px_rgba(102,140,124,0.16)] backdrop-blur-xl;
+  }
+
+  .soft-outline {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 16px 40px rgba(124, 159, 141, 0.15);
+  }
+}
+
+@layer utilities {
+  .kiosk-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(98, 133, 113, 0.42) transparent;
+  }
+
+  .kiosk-scrollbar::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .kiosk-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .kiosk-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(98, 133, 113, 0.42);
+  }
+}
